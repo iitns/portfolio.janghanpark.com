@@ -50,10 +50,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
       <div class="tab-wrap mb-3">
         <nav class="UnderlineNav" aria-label="주제 필터">
           <div class="UnderlineNav-body" role="group">
-            <button class="UnderlineNav-item btn-link selected" data-f="all" aria-current="page">전체 <span class="Counter ml-1" data-c="all">5</span></button>
+            <button class="UnderlineNav-item btn-link selected" data-f="all" aria-current="page">전체 <span class="Counter ml-1" data-c="all">4</span></button>
             <button class="UnderlineNav-item btn-link" data-f="claude">Claude Code · 에이전트 <span class="Counter ml-1" data-c="claude">4</span></button>
             <button class="UnderlineNav-item btn-link" data-f="infra">인프라 · 앱 <span class="Counter ml-1" data-c="infra">2</span></button>
-            <button class="UnderlineNav-item btn-link" data-f="research">리서치 <span class="Counter ml-1" data-c="research">1</span></button>
           </div>
         </nav>
       </div>
@@ -109,20 +108,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
           </div>
         </div>
 
-        <div class="Box-row d-flex flex-items-start" data-t="research">
-          <a class="thumb mr-3" href="./intuit-ai-report/" tabindex="-1"><img src="./assets/thumbs/intuit.jpg" alt="" loading="lazy"></a>
-          <div class="flex-auto min-width-0">
-            <div class="row-title"><a href="./intuit-ai-report/">AI 시대의 소프트웨어 기업 생존 전략</a></div>
-            <p class="color-fg-muted f5 mb-2">기술 변화 때 시장 강자가 흔들린 역사 사례, 살아남은 기업의 특징, Intuit 주가 분석과 전망을 한 번의 프롬프트로 만든 심층 보고서.</p>
-            <div class="d-flex flex-wrap flex-items-center" style="gap:6px">
-              <span class="Label Label--success">리서치</span>
-              <span class="Label">보고서</span>
-              <span class="Label">한국어</span>
-              <span class="color-fg-muted f6">·</span>
-              <a class="f6" href="./intuit-ai-report/CLAUDE.md">원본 프롬프트</a>
-            </div>
-          </div>
-        </div>
 
         <div class="Box-row d-flex flex-items-start" data-t="claude infra">
           <a class="thumb mr-3" href="./floorplan-hyundai-rexion/" tabindex="-1"><img src="./assets/thumbs/floorplan.jpg" alt="" loading="lazy"></a>
@@ -175,7 +160,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
   var rows=[].slice.call(document.querySelectorAll('#list .Box-row'));
   var empty=document.getElementById('empty');
   function has(r,f){return f==='all'||(' '+r.dataset.t+' ').indexOf(' '+f+' ')>-1}
-  ['all','claude','infra','research'].forEach(function(f){
+  ['all','claude','infra'].forEach(function(f){
     var c=document.querySelector('[data-c="'+f+'"]');
     if(c)c.textContent=rows.filter(function(r){return has(r,f)}).length;
   });
@@ -192,7 +177,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){apply(t.dataset.f)})});
   var h=location.hash.replace('#','');
-  if(['claude','infra','research'].indexOf(h)>-1)apply(h);
+  if(['claude','infra'].indexOf(h)>-1)apply(h);
   document.getElementById('y').textContent=new Date().getFullYear();
 })();
 </script>
