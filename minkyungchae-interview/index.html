@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <title>민경채 면접 기출</title>
+  <meta name="description" content="민간경력자 5·7급 면접 기출문제(경험·상황·개인발표)와 모범답안">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='2' fill='%231d2a44'/%3E%3Cpath d='M10 10h12M10 16h12M10 22h8' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./" id="brand" title="처음으로">민경채 면접 기출</a>
+      <div class="filters">
+        <label class="sel"><span class="sr">연도</span><select id="f-year"></select></label>
+        <label class="sel"><span class="sr">전형</span><select id="f-track"></select></label>
+        <label class="sel"><span class="sr">유형</span><select id="f-type"></select></label>
+      </div>
+      <div class="nav-right">
+        <div class="ink-tools" id="ink-tools" role="toolbar" aria-label="손글씨 도구" hidden>
+          <button type="button" data-tool="pen" aria-pressed="true" title="펜"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></svg></button>
+          <button type="button" data-tool="erase" aria-pressed="false" title="지우개 (획 단위)"><svg viewBox="0 0 24 24"><path d="M8 20h12 M4 15l9-9 6 6-8 8H8z M9 10l6 6"/></svg></button>
+          <button type="button" id="ink-undo" title="되돌리기"><svg viewBox="0 0 24 24"><path d="M9 7H4V2 M4 7a9 9 0 1 1-1 7"/></svg></button>
+          <button type="button" id="ink-clear" title="이 페이지 손글씨 지우기"><svg viewBox="0 0 24 24"><path d="M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13"/></svg></button>
+        </div>
+        <span class="counter" id="counter">0 / 0</span>
+        <button class="toggle" id="toggle-answer" type="button" aria-pressed="false">예시답안 보기</button>
+        <button class="toggle" id="print-open" type="button" title="인쇄용 보기">인쇄용</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="print-bar" id="print-bar">
+    <button type="button" id="print-exit">&#8249; 돌아가기</button>
+    <label class="sel"><span class="sr">인쇄 범위</span><select id="print-scope">
+      <option value="one">이 문제만</option>
+      <option value="all">목록 전체</option>
+    </select></label>
+    <label class="chk"><input type="checkbox" id="print-answer"> 예시답안 포함</label>
+    <button type="button" id="print-go" class="primary">인쇄</button>
+    <p class="print-hint" id="print-hint" hidden>인쇄 창이 뜨지 않으면 주소창 옆 공유 버튼 → 인쇄를 눌러 주세요.</p>
+  </div>
+
+  <button class="arrow arrow-prev" id="prev" type="button" aria-label="이전 문제">&#8249;</button>
+  <button class="arrow arrow-next" id="next" type="button" aria-label="다음 문제">&#8250;</button>
+
+  <main id="stage" class="stage" tabindex="-1"></main>
+
+  <nav class="bottom-bar" aria-label="문제 이동">
+    <button type="button" id="prev-m">&#8249; 이전</button>
+    <span id="counter-m">0 / 0</span>
+    <button type="button" id="next-m">다음 &#8250;</button>
+  </nav>
+
+  <footer class="foot">
+    문항은 수험생 복원본이며 실제 문구와 다를 수 있습니다.
+    모범답안은 학습용으로 작성한 예시입니다.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="data-pt.js"></script>
+  <script src="data-competency.js"></script>
+  <script src="data-pt2.js"></script>
+  <script src="data-study.js"></script>
+  <script src="data-myanswers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
