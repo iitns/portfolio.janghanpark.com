@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio · JangHan Park</title>
-<meta name="description" content="Claude Code, MCP, 자동화로 만든 발표 자료와 리서치 보고서 포트폴리오">
+<meta name="description" content="Claude Code, MCP, 자동화로 만든 발표 자료와 웹 앱 포트폴리오">
 <link rel="canonical" href="https://portfolio.janghanpark.com/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@primer/css@21.5.1/dist/primer.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -45,14 +45,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
     <main class="col-12 col-md-9 pr-md-4">
 
       <h1 class="h2 mb-1">AI와 함께 만든 것들</h1>
-      <p class="color-fg-muted mb-3">Claude Code, MCP, 브라우저 자동화로 만든 발표 자료와 리서치 보고서 모음입니다.</p>
+      <p class="color-fg-muted mb-3">Claude Code, MCP, 브라우저 자동화로 만든 발표 자료와 웹 앱 모음입니다.</p>
 
       <div class="tab-wrap mb-3">
         <nav class="UnderlineNav" aria-label="주제 필터">
           <div class="UnderlineNav-body" role="group">
-            <button class="UnderlineNav-item btn-link selected" data-f="all" aria-current="page">전체 <span class="Counter ml-1" data-c="all">4</span></button>
-            <button class="UnderlineNav-item btn-link" data-f="claude">Claude Code · 에이전트 <span class="Counter ml-1" data-c="claude">4</span></button>
+            <button class="UnderlineNav-item btn-link selected" data-f="all" aria-current="page">전체 <span class="Counter ml-1" data-c="all">6</span></button>
+            <button class="UnderlineNav-item btn-link" data-f="claude">Claude Code · 에이전트 <span class="Counter ml-1" data-c="claude">6</span></button>
             <button class="UnderlineNav-item btn-link" data-f="infra">인프라 · 앱 <span class="Counter ml-1" data-c="infra">2</span></button>
+            <button class="UnderlineNav-item btn-link" data-f="exam">면접 준비 <span class="Counter ml-1" data-c="exam">2</span></button>
           </div>
         </nav>
       </div>
@@ -122,22 +123,45 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
           </div>
         </div>
 
+        <div class="Box-row d-flex flex-items-start" data-t="claude exam">
+          <a class="thumb mr-3 d-flex flex-items-center flex-justify-center f2 color-fg-muted" href="./minkyungchae-interview/" rel="nofollow" tabindex="-1" aria-hidden="true">Q</a>
+          <div class="flex-auto min-width-0">
+            <div class="row-title"><a href="./minkyungchae-interview/" rel="nofollow">민경채 면접 기출 뷰어</a></div>
+            <p class="color-fg-muted f5 mb-2">연도·전형·유형별 면접 기출문제와 예시답안을 문제지 형태로 보여주는 정적 웹 페이지. 키보드와 스와이프로 문제를 넘길 수 있습니다.</p>
+            <div class="d-flex flex-wrap flex-items-center" style="gap:6px">
+              <span class="Label Label--accent">Claude Code</span>
+              <span class="Label">Vanilla JS</span>
+              <span class="Label">한국어</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="Box-row d-flex flex-items-start" data-t="claude exam">
+          <a class="thumb mr-3 d-flex flex-items-center flex-justify-center f2 color-fg-muted" href="./minkyungchae-ministry-news/" rel="nofollow" tabindex="-1" aria-hidden="true">N</a>
+          <div class="flex-auto min-width-0">
+            <div class="row-title"><a href="./minkyungchae-ministry-news/" rel="nofollow">부처별 최근 소식 브리핑</a></div>
+            <p class="color-fg-muted f5 mb-2">지원 부처별 최근 현안과 보도자료를 정리하고 대화형 오디오 브리핑으로 들을 수 있는 페이지.</p>
+            <div class="d-flex flex-wrap flex-items-center" style="gap:6px">
+              <span class="Label Label--accent">Claude Code</span>
+              <span class="Label">edge-tts</span>
+              <span class="Label">한국어</span>
+            </div>
+          </div>
+        </div>
+
         <div class="blankslate" id="empty" hidden>
           <h3 class="blankslate-heading">해당 주제의 자료가 없습니다</h3>
           <p>다른 주제를 선택해 보세요.</p>
         </div>
       </div>
 
-      <div class="flash flash-warn mt-3" role="note">
-        리서치 보고서는 AI가 생성한 분석으로 투자 조언이 아니며, 수치는 작성 시점(2026년 4월) 기준입니다.
-      </div>
     </main>
 
     <aside class="col-12 col-md-3 mt-4 mt-md-0">
       <h2 class="h4 mb-2">소개</h2>
-      <p class="color-fg-muted f5">Claude Code로 만든 발표와 보고서를 주제별로 정리한 정적 사이트입니다. 빌드 과정과 추적 코드가 없습니다.</p>
+      <p class="color-fg-muted f5">Claude Code로 만든 발표와 웹 앱을 주제별로 정리한 정적 사이트입니다. 빌드 과정과 추적 코드가 없습니다.</p>
       <div class="border-top color-border-default py-3">
-        <div class="d-flex flex-justify-between f5 mb-1"><span class="color-fg-muted">자료</span><span class="mono">5</span></div>
+        <div class="d-flex flex-justify-between f5 mb-1"><span class="color-fg-muted">자료</span><span class="mono">6</span></div>
         <div class="d-flex flex-justify-between f5 mb-1"><span class="color-fg-muted">주제</span><span class="mono">3</span></div>
         <div class="d-flex flex-justify-between f5"><span class="color-fg-muted">언어</span><span>한국어 · English</span></div>
       </div>
@@ -160,7 +184,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
   var rows=[].slice.call(document.querySelectorAll('#list .Box-row'));
   var empty=document.getElementById('empty');
   function has(r,f){return f==='all'||(' '+r.dataset.t+' ').indexOf(' '+f+' ')>-1}
-  ['all','claude','infra'].forEach(function(f){
+  ['all','claude','infra','exam'].forEach(function(f){
     var c=document.querySelector('[data-c="'+f+'"]');
     if(c)c.textContent=rows.filter(function(r){return has(r,f)}).length;
   });
@@ -177,7 +201,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){apply(t.dataset.f)})});
   var h=location.hash.replace('#','');
-  if(['claude','infra'].indexOf(h)>-1)apply(h);
+  if(['claude','infra','exam'].indexOf(h)>-1)apply(h);
   document.getElementById('y').textContent=new Date().getFullYear();
 })();
 </script>
