@@ -42,9 +42,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 textarea.form-control{width:100%;font-size:13px;min-height:90px}
 .btn{min-height:36px}
-#reset summary{display:inline-flex;align-items:center;list-style:none}
-#reset summary::-webkit-details-marker{display:none}
-#reset [data-plan]{min-height:44px}
+#plansel,#undo,#reset{min-height:44px;font-size:16px}
 .hidden{display:none!important}
 </style>
 <div class="wrap">
@@ -55,14 +53,8 @@ textarea.form-control{width:100%;font-size:13px;min-height:90px}
     </div>
     <div class="row">
       <button class="btn btn-sm" id="undo" type="button">되돌리기</button>
-      <details class="position-relative" id="reset">
-        <summary class="btn btn-sm">예시 배치로 초기화</summary>
-        <div class="Box position-absolute p-1" style="right:0;top:calc(100% + 4px);z-index:10;width:180px;background:var(--k-bg)">
-          <button class="btn btn-invisible d-block width-full text-left" data-plan="A" type="button">Plan A</button>
-          <button class="btn btn-invisible d-block width-full text-left" data-plan="B" type="button">Plan B</button>
-          <button class="btn btn-invisible d-block width-full text-left" data-plan="C" type="button">Plan C</button>
-        </div>
-      </details>
+      <select class="form-select" id="plansel" aria-label="플랜 선택"><option value="A">Plan A</option><option value="B">Plan B</option><option value="C">Plan C</option><option value="D">Plan D</option><option value="E">Plan E</option></select>
+      <button class="btn btn-sm" id="reset" type="button">초기화</button>
     </div>
   </div>
 
@@ -147,21 +139,6 @@ textarea.form-control{width:100%;font-size:13px;min-height:90px}
         </div>
       </div>
 
-      <div class="Box mb-3">
-        <div class="Box-header"><h2 class="Box-title">확인할 점</h2></div>
-        <div class="Box-body f6">
-          <ul class="pl-3">
-            <li class="mb-1">Plan B: TV장 끝에서 다용도실 쪽 벽까지 약 715 mm가 침대로 들어가는 통로예요. 계단 길이(1800)와 계단 뒤 수납벽(710)은 추정값이라 현장에서 재보세요.</li>
-            <li class="mb-1">Plan B: TV에서 소파에 앉은 눈까지 약 3 m예요. 소파 옆(바 테이블 쪽) 통로는 약 635 mm예요.</li>
-            <li class="mb-1">Plan B: 책상은 큰 창 앞에 있어서 창 아래쪽을 일부 가려요.</li>
-            <li class="mb-1">Plan C: 북쪽 벽 3350에 책상 두 개와 랙이 3300으로 들어가서 여유가 50 mm뿐이에요. 벽 길이를 먼저 재보세요.</li>
-            <li class="mb-1">Plan C: KALLAX는 계단 옆면에 붙어요. 계단 옆 난간·손잡이를 가리지 않는지 현장 확인이 필요하고, TV장이 침대 옆 파티션을 겸해요.</li>
-            <li class="mb-1">층고는 도면에 없어서 3D는 추정값이에요. 복층 아래 천장 높이에 KALLAX(1470)·침대 헤드(1000)는 괜찮지만, 위층 계단 동선은 현장 확인이 필요해요.</li>
-            <li>도면을 실제 호실에 맞춰 좌우 반전했어요. 계단은 벽 쪽 한 줄, 거실 쪽에서 올라가는 것으로 그렸고 복층 붙박이장은 추정값이에요.</li>
-          </ul>
-        </div>
-      </div>
-
       <details class="Box">
         <summary class="Box-header" style="cursor:pointer"><span class="Box-title">배치 저장 / 불러오기</span></summary>
         <div class="Box-body">
@@ -185,26 +162,26 @@ const NS='http://www.w3.org/2000/svg';
 const W=5700,H=9300,DOOR_OPEN=20*Math.PI/180;
 const FLOORS={
 1:{
- walls:[[0,0,855,250],[1755,0,3945,250],[0,0,250,9300],[5450,0,250,600],[5450,4500,250,275],[5250,4775,450,4525],[0,9050,1000,250],[1900,9050,450,250],[4600,9050,1100,250],
+ walls:[[0,0,855,250],[1755,0,3945,250],[0,0,250,9300],[5450,0,250,600],[5450,4500,250,275],[5350,4775,350,4525],[0,9050,1000,250],[1900,9050,450,250],[4600,9050,1100,250],
   [1850,250,250,1180],[250,4860,1820,290],[1900,5150,100,100],[1900,6000,100,650],[250,6550,1750,100],[1900,6650,100,1550]],
- fixed:[[250,250,600,2130,'신발장·수납'],[250,2380,600,2480,'주방'],[850,4260,1130,600,'주방'],[1530,3290,450,970,'바 테이블'],[4515,6680,735,710,'계단 수납'],[250,5150,1650,1400,'화장실'],[250,6650,1650,2400,'다용도실·세탁']],
- stair:[[4515,4880,735,1800]],voids:[],washer:[[270,6750,600,600]],
+ fixed:[[250,250,600,2130,'신발장·수납'],[250,2380,600,2480,'주방'],[850,4260,1130,600,'주방'],[1530,3290,450,970,'바 테이블'],[250,5150,1650,1400,'화장실'],[250,6650,1650,2400,'다용도실·세탁']],
+ stair:[[4615,5250,735,1560]],voids:[],washer:[[270,6750,600,600]],
  doors:[{x:1900,y:5250,r:750,dir:'in-left'},{x:2000,y:8200,r:800,dir:'out-right'}],
  wins:[[5575,600,5575,4500],[1000,9175,1900,9175],[2350,9175,4600,9175]],
  entry:[855,0,900],
  notes:[{x:3300,y:5050,t:'↓ 복층 하부 (천장 낮음)',mid:1}],
- dash:[[2070,4870,5250,4870]],
+ dash:[[2070,4870,5350,4870]],
  label:{t:'거실 (층고 높음)',x:3200,y:2700}
 },
 2:{
- walls:[[0,0,5700,250],[0,0,250,9300],[5450,0,250,600],[5450,4500,250,275],[5250,4775,450,4525],[0,9050,1050,250],[2000,9050,450,250],[4600,9050,1100,250],
+ walls:[[0,0,5700,250],[0,0,250,9300],[5450,0,250,600],[5450,4500,250,275],[5350,4775,350,4525],[0,9050,1050,250],[2000,9050,450,250],[4600,9050,1100,250],
   [1800,250,200,4650],[250,4700,1750,200],[1000,7050,100,2000]],
  fixed:[[250,250,1550,4450,'막힌 공간'],[250,4900,1300,2150,'붙박이장 (추정)'],[250,7050,750,2000,'설비']],
- stair:[[4515,4880,735,1800]],
+ stair:[[4615,5250,735,1560]],
  voids:[[2000,250,3450,4630,'OPEN · 1층 거실 상부']],
  doors:[],zones:[[1550,4900,450,2150]],
  wins:[[5575,600,5575,4500],[1050,9175,2000,9175],[2450,9175,4600,9175]],
- rail:[[2000,4880,4515,4880],[4515,4880,4515,6680]],notes:[],dash:[],
+ rail:[[2000,4880,4615,4880],[4615,4880,4615,6810]],notes:[],dash:[],
  label:{t:'복층 바닥',x:2650,y:6500}
 }};
 
@@ -214,9 +191,9 @@ const PRESETS=[
  {n:'데스커 모션 데스크',k:'desk',w:1600,d:800,h:720},
  {n:'보조 책상',k:'desk',w:1200,d:600,h:720},
  {n:'LILLBERGET 5칸 서랍장',k:'dresser',w:700,d:430,h:1080},
- {n:'소파 (누울 수 있는)',k:'sofa',w:1900,d:900,h:800},
+ {n:'SALTSJÖBADEN 3인용 소파',k:'sofa',w:2050,d:880,h:900},
  {n:'커피 테이블',k:'ctable',w:1000,d:500,h:400},
- {n:'BESTÅ TV장',k:'tvstand',w:1800,d:420,h:380},
+ {n:'BESTÅ TV장',k:'tvstand',w:1800,d:420,h:480},
  {n:'75인치 TV',k:'tv',w:1676,d:80,h:960,ovl:1},
  {n:'책상 의자',k:'chair',w:600,d:600,h:1100},
  {n:'UniFi Mini Rack 2단',k:'rack',w:460,d:526,h:838},
@@ -228,45 +205,71 @@ const MX=5700;
 const mirItem=it=>Object.assign(it,{cx:MX-it.cx,rot:it.rot===90?270:it.rot===270?90:it.rot});
 const PLANS={
 A:[
- {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4205,cy:8220,rot:90},
- {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:2965,cy:8125,rot:90},
- {id:'drs',k:'dresser',name:'서랍형 옷장',w:1000,d:480,h:1000,floor:1,cx:3270,cy:7150,rot:180},
- {id:'sofa',k:'sofa',name:'소파',w:1900,d:900,h:800,floor:1,cx:4500,cy:4300,rot:180},
+ {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4200,cy:7675,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3860,cy:5500,rot:0},
+ {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:4250,cy:5910,rot:0},
+ {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:4420,cy:2290,rot:180},
+ {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:4500,cy:1250,rot:180},
+ {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:4500,cy:460,rot:0},
+ {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:4505,cy:490,rot:0,ovl:1},
+ {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:5050,cy:3550,rot:90},
+ {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:4045,cy:3040,rot:0},
+ {id:'rack',k:'rack',name:'UniFi Mini Rack 2단',w:460,d:526,h:838,floor:1,cx:2370,cy:565,rot:180},
+ {id:'ch1',k:'chair',name:'의자',w:600,d:600,h:1100,floor:1,cx:4100,cy:3850,rot:180}
+],
+B:[
+ {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4305,cy:8220,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3065,cy:8125,rot:90},
+ {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:3370,cy:7150,rot:180},
+ {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:4420,cy:4300,rot:180},
  {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:4500,cy:3150,rot:0},
- {id:'tvs',k:'tvstand',name:'TV 스탠드',w:1600,d:400,h:450,floor:1,cx:4575,cy:450,rot:0},
- {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:4575,cy:300,rot:0,ovl:1},
+ {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:4550,cy:460,rot:0},
+ {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:4550,cy:300,rot:0,ovl:1},
  {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:2900,cy:650,rot:0},
  {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:2400,cy:1650,rot:270},
  {id:'ch1',k:'chair',name:'의자 (Mac)',w:600,d:600,h:1100,floor:1,cx:3300,cy:1350,rot:180},
  {id:'ch2',k:'chair',name:'의자 (Windows)',w:600,d:600,h:1100,floor:1,cx:3000,cy:1950,rot:90}
 ],
-B:[
- {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4205,cy:8220,rot:90},
- {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3780,cy:7195,rot:0},
+C:[
+ {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4305,cy:8220,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3880,cy:7195,rot:0},
  {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:2450,cy:465,rot:0},
- {id:'sofa',k:'sofa',name:'소파',w:1900,d:900,h:800,floor:1,cx:3565,cy:4050,rot:0},
+ {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:3565,cy:4050,rot:0},
  {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:3565,cy:5050,rot:0},
- {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:380,floor:1,cx:3615,cy:6790,rot:180},
- {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:3615,cy:6900,rot:180,ovl:1},
+ {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:3715,cy:6790,rot:180},
+ {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:3715,cy:6900,rot:180,ovl:1},
  {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:4650,cy:650,rot:0},
  {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:5150,cy:2110,rot:90},
  {id:'rack',k:'rack',name:'UniFi Mini Rack 2단',w:460,d:526,h:838,floor:1,cx:5187,cy:1280,rot:90},
  {id:'ch1',k:'chair',name:'의자',w:600,d:600,h:1100,floor:1,cx:4450,cy:1400,rot:180}
 ],
-C:[
- {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4205,cy:8220,rot:90},
- {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:4320,cy:5635,rot:90},
+D:[
+ {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4305,cy:8220,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:4420,cy:5985,rot:90},
  {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:2215,cy:6400,rot:270},
- {id:'sofa',k:'sofa',name:'소파',w:1900,d:900,h:800,floor:1,cx:3565,cy:4400,rot:0},
+ {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:3565,cy:4400,rot:0},
  {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:3400,cy:5400,rot:0},
- {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:380,floor:1,cx:3615,cy:7180,rot:180},
- {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:3615,cy:7290,rot:180,ovl:1},
+ {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:3715,cy:7180,rot:180},
+ {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:3715,cy:7290,rot:180,ovl:1},
  {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:4610,cy:650,rot:0},
  {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:2710,cy:550,rot:0},
  {id:'rack',k:'rack',name:'UniFi Mini Rack 2단',w:460,d:526,h:838,floor:1,cx:3550,cy:513,rot:0},
  {id:'ch1',k:'chair',name:'의자',w:600,d:600,h:1100,floor:1,cx:4600,cy:1400,rot:180}
+],
+E:[
+ {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4305,cy:8220,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3880,cy:7195,rot:0},
+ {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:3400,cy:465,rot:0},
+ {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:5010,cy:1275,rot:90},
+ {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:4020,cy:1275,rot:270},
+ {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:2310,cy:1275,rot:270},
+ {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:2200,cy:1275,rot:270,ovl:1},
+ {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:5050,cy:3380,rot:90},
+ {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:4050,cy:3880,rot:180},
+ {id:'rack',k:'rack',name:'UniFi Mini Rack 2단',w:460,d:526,h:838,floor:1,cx:3190,cy:3917,rot:180},
+ {id:'ch1',k:'chair',name:'의자',w:600,d:600,h:1100,floor:1,cx:4250,cy:3250,rot:270}
 ]};
-const sample=p=>JSON.parse(JSON.stringify(PLANS[p||'B'])).map(mirItem);
+const sample=p=>JSON.parse(JSON.stringify(PLANS[p||'A'])).map(mirItem);
 /* plan is mirrored left-right for the actual unit; F0 keeps the drawing's original orientation for 3D */
 const F0=JSON.parse(JSON.stringify(FLOORS));
 for(const f of [1,2]){const F=FLOORS[f];
@@ -490,8 +493,10 @@ $('srot').onclick=rotSel;
 $('sdel').onclick=()=>{const it=st.items.find(i=>i.id===st.sel);if(!it)return;push();st.items=st.items.filter(i=>i!==it);st.sel=null;all()};
 addEventListener('keydown',e=>{if((e.key==='r'||e.key==='R')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){rotSel()}});
 $('undo').onclick=()=>{const s=hist.pop();if(!s)return;st.items=JSON.parse(s);if(!st.items.some(i=>i.id===st.sel))st.sel=null;all()};
-$('reset').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;push();st.items=sample(b.dataset.plan);st.sel=null;$('reset').open=false;all()});
-document.addEventListener('pointerdown',e=>{if(!$('reset').contains(e.target))$('reset').open=false});
+const PKEY='oft-planner-plan';
+try{const p=localStorage.getItem(PKEY);if(PLANS[p])$('plansel').value=p}catch(e){}
+const loadPlan=()=>{const p=$('plansel').value;try{localStorage.setItem(PKEY,p)}catch(e){}push();st.items=sample(p);st.sel=null;all()};
+$('plansel').onchange=loadPlan;$('reset').onclick=loadPlan;
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('io').value);$('iomsg').textContent='복사했어요'}catch(_){$('io').select();$('iomsg').textContent='선택된 내용을 직접 복사하세요'}};
 const clean=a=>a.filter(i=>i&&i.w>0&&i.d>0).map(i=>({id:String(i.id||uid()),name:String(i.name||'가구'),k:String(i.k||guessK(String(i.name||''))),w:+i.w,d:+i.d,h:+i.h||0,floor:i.floor===2?2:1,cx:+i.cx||3000,cy:+i.cy||3000,rot:[0,90,180,270].includes(+i.rot)?+i.rot:0,ovl:i.ovl||i.k==='rug'||i.k==='tv'?1:0}));
 $('load').onclick=()=>{try{const a=JSON.parse($('io').value);if(!Array.isArray(a))throw 0;push();st.items=clean(a);st.sel=null;all();$('iomsg').textContent='불러왔어요'}catch(_){$('iomsg').textContent='형식이 맞지 않아요'}};
@@ -578,7 +583,7 @@ function init3d(){
   const sOps=[[1000,1900,900,2100,'g'],[2350,4600,250,hl-150,'g'],[1050,2000,lf+800,ht-300,'g'],[2450,4600,lf+300,ht-300,'g']];
   wallRun('S','x',0,5700,9050,9300,sOps,top,fk.includes('S'));
   wallRun('E','z',0,4775,5450,5700,[[600,4500,200,ht-200,'g']],top,fk.includes('E'));
-  wallRun('E','z',4775,9300,5250,5700,[],top,fk.includes('E'));
+  wallRun('E','z',4775,9300,5350,5700,[],top,fk.includes('E'));
   wallRun('W','z',0,9300,0,250,[],top,fk.includes('W'));
   // interior walls (1F)
   F0[1].walls.slice(9).forEach(w=>box(w[0],w[1],w[0]+w[2],w[1]+w[3],0,hl,wallM));
@@ -605,19 +610,18 @@ function init3d(){
   F0[1].washer.forEach(([x,y,w,h])=>{box(x,y,x+w,y+h,0,850,white);box(x+w,y+20,x+w+8,y+h-20,740,830,dark,false);
    const dr=new T.Mesh(new T.CylinderGeometry(.21,.21,.03,40),mat(0x3b4a5a,{roughness:.3}));dr.rotation.z=Math.PI/2;dr.position.set((x+w+12)/1000,.42,(y+h/2)/1000);stat.add(dr)});
   // single straight stair along the wall, up from the living side toward the loft
-  const rise=lf/12,run=1800/12,stM=mat(0xb98f62);
-  for(let i=0;i<12;i++)box(4515,4880+i*run,5250,4880+(i+1)*run,0,Math.min(top,(i+1)*rise),stM);
-  box(4515,6680,5250,7390,0,hl,wallM);box(4503,7030,4515,7040,60,hl-60,dark,false);
+  const rise=lf/12,run=1560/12,stM=mat(0xb98f62);
+  for(let i=0;i<12;i++)box(4615,5250+i*run,5350,5250+(i+1)*run,0,Math.min(top,(i+1)*rise),stM);
   if(f1){label('주방',550,1300,3600);label('화장실',1050,1300,5850);label('다용도실',1050,1300,7850);label('현관',1300,600,800)}
   if(!f1){
-   box(0,4880,4515,9300,hl,lf,slabM);box(4515,6680,5700,9300,hl,lf,slabM);box(250,250,1850,4880,hl,lf,slabM);
+   box(0,4880,4615,9300,hl,lf,slabM);box(4615,4880,5700,5250,hl,lf,slabM);box(4615,6810,5700,9300,hl,lf,slabM);box(250,250,1850,4880,hl,lf,slabM);
    F0[2].walls.slice(8).forEach(w=>box(w[0],w[1],w[0]+w[2],w[1]+w[3],lf,ht,wallM));
    box(250,250,1800,4700,lf,ht,mat(0xe2e2df));
    box(250,4900,1550,7050,lf,lf+2000,wood);box(250,7050,1000,9050,lf,ht,mat(0xe2e2df));
-   [[2000,4870,4515,4890],[4505,4880,4525,6680]].forEach(r=>box(r[0],r[1],r[2],r[3],lf,lf+1000,glassM,null,false));
-   [[2000,4860,4515,4900,lf+1000,lf+1040],[4495,4880,4535,6680,lf+1000,lf+1040]].forEach(r=>box(r[0],r[1],r[2],r[3],r[4],r[5],dark));
+   [[2000,4870,4615,4890],[4605,4880,4625,6810]].forEach(r=>box(r[0],r[1],r[2],r[3],lf,lf+1000,glassM,null,false));
+   [[2000,4860,4615,4900,lf+1000,lf+1040],[4595,4880,4635,6810,lf+1000,lf+1040]].forEach(r=>box(r[0],r[1],r[2],r[3],r[4],r[5],dark));
    label('복층',2700,lf+700,6200);
-  }else label('계단',4880,1900,5300);
+  }else label('계단',4980,1900,5600);
   furnBuild();
  }
 
