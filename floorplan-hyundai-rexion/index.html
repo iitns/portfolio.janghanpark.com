@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오피스텔 복층 가구 배치</title>
-<meta name="claude:search" content="오피스텔 복층(5700×9300mm)에 침대, 소파, TV, 책상, 수납장을 실제 치수로 놓아보는 배치 도구입니다. 3D 쿼터뷰에서 돌려보며 가구를 끌어 옮기고, 평면도에서는 벽과 가구 사이 남는 거리와 겹침을 확인합니다. 아이소메트릭 방 모형, 평면도 가구 배치기, 인테리어 플래너.">
+<meta name="claude:search" content="오피스텔 복층(5700×9350mm)에 침대, 소파, TV, 책상, 수납장을 실제 치수로 놓아보는 배치 도구입니다. 3D 쿼터뷰에서 돌려보며 가구를 끌어 옮기고, 평면도에서는 벽과 가구 사이 남는 거리와 겹침을 확인합니다. 아이소메트릭 방 모형, 평면도 가구 배치기, 인테리어 플래너.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@primer/css@22.3.3/dist/primer.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -49,7 +49,7 @@ textarea.form-control{width:100%;font-size:13px;min-height:90px}
   <div class="d-flex flex-wrap flex-items-center flex-justify-between mb-3" style="gap:8px">
     <div>
       <h1 class="f3 text-bold mb-0">오피스텔 복층 가구 배치</h1>
-      <div class="f6 color-fg-muted">외곽 5700 × 9300 mm · 도면 사진에서 옮긴 치수라 ±50~100 mm 오차가 있을 수 있어요</div>
+      <div class="f6 color-fg-muted">5700 × 9350 mm(벽 중심) · 1층은 설계도면 기준, 복층·계단은 추정이에요</div>
     </div>
     <div class="row">
       <button class="btn btn-sm" id="undo" type="button">되돌리기</button>
@@ -86,7 +86,7 @@ textarea.form-control{width:100%;font-size:13px;min-height:90px}
             </div>
             <div id="msg3" class="color-fg-muted f6">3D 엔진을 불러오지 못했어요. 평면도 탭을 써 주세요.</div>
           </div>
-          <svg id="plan" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="-420 -520 6540 10240"></svg>
+          <svg id="plan" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="-420 -520 6540 10290"></svg>
         </div>
         <div class="Box-footer">
           <div id="help3" class="f6 color-fg-muted mb-2">가구를 끌면 이동, 두 번 탭하면 90° 회전, 빈 곳을 끌면 시점 회전, 두 손가락으로 확대해요. 남는 거리(mm)는 평면도에서 보여요.</div>
@@ -159,39 +159,40 @@ textarea.form-control{width:100%;font-size:13px;min-height:90px}
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
-const W=5700,H=9300,DOOR_OPEN=20*Math.PI/180;
+const W=5700,H=9350,DOOR_OPEN=20*Math.PI/180;
 const FLOORS={
 1:{
- walls:[[0,0,855,250],[1755,0,3945,250],[0,0,250,9300],[5450,0,250,600],[5450,4500,250,275],[5350,4775,350,4525],[0,9050,1000,250],[1900,9050,450,250],[4600,9050,1100,250],
-  [1850,250,250,1180],[250,4860,1820,290],[1900,5150,100,100],[1900,6000,100,650],[250,6550,1750,100],[1900,6650,100,1550]],
- fixed:[[250,250,600,2130,'신발장·수납'],[250,2380,600,2480,'주방'],[850,4260,1130,600,'주방'],[1530,3290,450,970,'바 테이블'],[250,5150,1650,1400,'화장실'],[250,6650,1650,2400,'다용도실·세탁']],
- stair:[[4615,5250,735,1560]],voids:[],washer:[[270,6750,600,600]],
- doors:[{x:1900,y:5250,r:750,dir:'in-left'},{x:2000,y:8200,r:800,dir:'out-right'}],
- wins:[[5575,600,5575,4500],[1000,9175,1900,9175],[2350,9175,4600,9175]],
- entry:[855,0,900],
- notes:[{x:3300,y:5050,t:'↓ 복층 하부 (천장 낮음)',mid:1}],
- dash:[[2070,4870,5350,4870]],
- label:{t:'거실 (층고 높음)',x:3200,y:2700}
+ walls:[[0,0,820,125],[1820,0,3880,125],[0,0,125,9350],[5450,0,250,9350],[0,9145,2330,205],[2330,9250,2505,100],[4835,9145,865,205],
+  [1900,125,200,1145],[125,4775,1975,300],[2000,5825,100,2470],[2000,8995,100,150],[125,7350,1975,100]],
+ fixed:[[125,125,650,1145,'신발장·수납'],[125,2345,600,2430,'주방'],[725,4100,1375,675,'주방'],[1530,3150,570,950,'바 테이블'],[125,5075,1975,2275,'화장실'],[125,7450,1975,1695,'다용도실·세탁']],
+ stair:[[4715,5345,735,1560]],voids:[],washer:[[800,7500,600,600]],
+ doors:[{x:2000,y:5075,r:750,sx:-1,sy:1},{x:2100,y:8995,r:700,sx:1,sy:-1,chk:1}],
+ wins:[[5600,465,5600,4465],[970,9250,1960,9250],[2330,9300,4835,9300]],
+ entry:[820,0,1000],
+ notes:[{x:3400,y:5050,t:'↓ 복층 하부 (천장 낮음)',mid:1}],
+ dash:[[2100,4870,5450,4870]],
+ label:{t:'거실 (층고 높음)',x:3800,y:2700}
 },
 2:{
- walls:[[0,0,5700,250],[0,0,250,9300],[5450,0,250,600],[5450,4500,250,275],[5350,4775,350,4525],[0,9050,1050,250],[2000,9050,450,250],[4600,9050,1100,250],
-  [1800,250,200,4650],[250,4700,1750,200],[1000,7050,100,2000]],
- fixed:[[250,250,1550,4450,'막힌 공간'],[250,4900,1300,2150,'붙박이장 (추정)'],[250,7050,750,2000,'설비']],
- stair:[[4615,5250,735,1560]],
- voids:[[2000,250,3450,4630,'OPEN · 1층 거실 상부']],
+ walls:[[0,0,5700,125],[0,0,125,9350],[5450,0,250,9350],[0,9145,2330,205],[2330,9250,2505,100],[4835,9145,865,205],
+  [1800,125,200,4575],[125,4700,1875,200],[1000,7050,100,2095]],
+ fixed:[[125,125,1675,4575,'막힌 공간'],[125,4900,1425,2150,'붙박이장 (추정)'],[125,7050,875,2095,'설비']],
+ stair:[[4715,5345,735,1560]],
+ voids:[[2000,125,3495,4755,'OPEN · 1층 거실 상부']],
  doors:[],zones:[[1550,4900,450,2150]],
- wins:[[5575,600,5575,4500],[1050,9175,2000,9175],[2450,9175,4600,9175]],
- rail:[[2000,4880,4615,4880],[4615,4880,4615,6810]],notes:[],dash:[],
+ wins:[[5600,465,5600,4465],[970,9250,1960,9250],[2330,9300,4835,9300]],
+ rail:[[2000,4880,4715,4880],[4715,4880,4715,6905]],notes:[],dash:[],
  label:{t:'복층 바닥',x:2650,y:6500}
 }};
 
 const PRESETS=[
- {n:'MALM 퀸 침대',k:'bed',w:1660,d:2090,h:1000},
+ {n:'TAXÅSKLINT 퀸 침대',k:'bed',w:1580,d:2100,h:760},
  {n:'KALLAX 4×4',k:'kallax',w:1470,d:390,h:1470},
  {n:'데스커 모션 데스크',k:'desk',w:1600,d:800,h:720},
  {n:'보조 책상',k:'desk',w:1200,d:600,h:720},
  {n:'LILLBERGET 5칸 서랍장',k:'dresser',w:700,d:430,h:1080},
  {n:'SALTSJÖBADEN 3인용 소파',k:'sofa',w:2050,d:880,h:900},
+ {n:'STORKLINTA 2칸 서랍장',k:'dresser',w:400,d:500,h:530},
  {n:'커피 테이블',k:'ctable',w:1000,d:500,h:400},
  {n:'BESTÅ TV장',k:'tvstand',w:1800,d:420,h:480},
  {n:'75인치 TV',k:'tv',w:1676,d:80,h:960,ovl:1},
@@ -205,62 +206,67 @@ const MX=5700;
 const mirItem=it=>Object.assign(it,{cx:MX-it.cx,rot:it.rot===90?270:it.rot===270?90:it.rot});
 const PLANS={
 A:[
- {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4200,cy:7675,rot:90},
- {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3860,cy:5500,rot:0},
- {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:4250,cy:5910,rot:0},
+ {id:'bed',k:'bed',name:'TAXÅSKLINT 퀸 침대',w:1580,d:2100,h:760,floor:1,cx:4400,cy:7955,rot:90},
+ {id:'ns',k:'dresser',name:'STORKLINTA 2칸 서랍장',w:400,d:500,h:530,floor:1,cx:5200,cy:8945,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3960,cy:5595,rot:0},
+ {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:4350,cy:6005,rot:0},
  {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:4420,cy:2290,rot:180},
  {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:4500,cy:1250,rot:180},
- {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:4500,cy:460,rot:0},
- {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:4505,cy:490,rot:0,ovl:1},
+ {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:4500,cy:335,rot:0},
+ {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:4505,cy:365,rot:0,ovl:1},
  {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:5050,cy:3550,rot:90},
  {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:4045,cy:3040,rot:0},
  {id:'rack',k:'rack',name:'UniFi Mini Rack 2단',w:460,d:526,h:838,floor:1,cx:2370,cy:565,rot:180},
  {id:'ch1',k:'chair',name:'의자',w:600,d:600,h:1100,floor:1,cx:4100,cy:3850,rot:180}
 ],
 B:[
- {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4305,cy:8220,rot:90},
- {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3065,cy:8125,rot:90},
- {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:3370,cy:7150,rot:180},
+ {id:'bed',k:'bed',name:'TAXÅSKLINT 퀸 침대',w:1580,d:2100,h:760,floor:1,cx:4400,cy:7955,rot:90},
+ {id:'ns',k:'dresser',name:'STORKLINTA 2칸 서랍장',w:400,d:500,h:530,floor:1,cx:5200,cy:8945,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3155,cy:8220,rot:90},
+ {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:3470,cy:6950,rot:180},
  {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:4420,cy:4300,rot:180},
  {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:4500,cy:3150,rot:0},
- {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:4550,cy:460,rot:0},
- {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:4550,cy:300,rot:0,ovl:1},
- {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:2900,cy:650,rot:0},
+ {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:4550,cy:335,rot:0},
+ {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:4550,cy:175,rot:0,ovl:1},
+ {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:2900,cy:525,rot:0},
  {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:2400,cy:1650,rot:270},
  {id:'ch1',k:'chair',name:'의자 (Mac)',w:600,d:600,h:1100,floor:1,cx:3300,cy:1350,rot:180},
  {id:'ch2',k:'chair',name:'의자 (Windows)',w:600,d:600,h:1100,floor:1,cx:3000,cy:1950,rot:90}
 ],
 C:[
- {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4305,cy:8220,rot:90},
- {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3880,cy:7195,rot:0},
- {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:2450,cy:465,rot:0},
- {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:3565,cy:4050,rot:0},
- {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:3565,cy:5050,rot:0},
- {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:3715,cy:6790,rot:180},
- {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:3715,cy:6900,rot:180,ovl:1},
- {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:4650,cy:650,rot:0},
+ {id:'bed',k:'bed',name:'TAXÅSKLINT 퀸 침대',w:1580,d:2100,h:760,floor:1,cx:4400,cy:7955,rot:90},
+ {id:'ns',k:'dresser',name:'STORKLINTA 2칸 서랍장',w:400,d:500,h:530,floor:1,cx:5200,cy:8945,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3980,cy:6970,rot:0},
+ {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:2450,cy:340,rot:0},
+ {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:3565,cy:3825,rot:0},
+ {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:3665,cy:4825,rot:0},
+ {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:3815,cy:6565,rot:180},
+ {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:3815,cy:6675,rot:180,ovl:1},
+ {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:4650,cy:525,rot:0},
  {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:5150,cy:2110,rot:90},
  {id:'rack',k:'rack',name:'UniFi Mini Rack 2단',w:460,d:526,h:838,floor:1,cx:5187,cy:1280,rot:90},
  {id:'ch1',k:'chair',name:'의자',w:600,d:600,h:1100,floor:1,cx:4450,cy:1400,rot:180}
 ],
 D:[
- {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4305,cy:8220,rot:90},
- {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:4420,cy:5985,rot:90},
- {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:2215,cy:6400,rot:270},
- {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:3565,cy:4400,rot:0},
- {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:3400,cy:5400,rot:0},
- {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:3715,cy:7180,rot:180},
- {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:3715,cy:7290,rot:180,ovl:1},
- {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:4610,cy:650,rot:0},
- {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:2710,cy:550,rot:0},
- {id:'rack',k:'rack',name:'UniFi Mini Rack 2단',w:460,d:526,h:838,floor:1,cx:3550,cy:513,rot:0},
+ {id:'bed',k:'bed',name:'TAXÅSKLINT 퀸 침대',w:1580,d:2100,h:760,floor:1,cx:4400,cy:7955,rot:90},
+ {id:'ns',k:'dresser',name:'STORKLINTA 2칸 서랍장',w:400,d:500,h:530,floor:1,cx:5200,cy:8945,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:4520,cy:6005,rot:90},
+ {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:2315,cy:6495,rot:270},
+ {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:3565,cy:4175,rot:0},
+ {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:3500,cy:5175,rot:0},
+ {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:3815,cy:6955,rot:180},
+ {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:3815,cy:7065,rot:180,ovl:1},
+ {id:'dsk',k:'desk',name:'데스커 모션 데스크',w:1600,d:800,h:720,floor:1,cx:4610,cy:525,rot:0},
+ {id:'dsk2',k:'desk',name:'보조 책상',w:1200,d:600,h:720,floor:1,cx:2710,cy:425,rot:0},
+ {id:'rack',k:'rack',name:'UniFi Mini Rack 2단',w:460,d:526,h:838,floor:1,cx:3550,cy:388,rot:0},
  {id:'ch1',k:'chair',name:'의자',w:600,d:600,h:1100,floor:1,cx:4600,cy:1400,rot:180}
 ],
 E:[
- {id:'bed',k:'bed',name:'MALM 퀸 침대',w:1660,d:2090,h:1000,floor:1,cx:4305,cy:8220,rot:90},
- {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3880,cy:7195,rot:0},
- {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:3400,cy:465,rot:0},
- {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:5010,cy:1275,rot:90},
+ {id:'bed',k:'bed',name:'TAXÅSKLINT 퀸 침대',w:1580,d:2100,h:760,floor:1,cx:4400,cy:7955,rot:90},
+ {id:'ns',k:'dresser',name:'STORKLINTA 2칸 서랍장',w:400,d:500,h:530,floor:1,cx:5200,cy:8945,rot:90},
+ {id:'kal',k:'kallax',name:'KALLAX 4×4',w:1470,d:390,h:1470,floor:1,cx:3980,cy:6970,rot:0},
+ {id:'drs',k:'dresser',name:'LILLBERGET 5칸 서랍장',w:700,d:430,h:1080,floor:1,cx:3400,cy:340,rot:0},
+ {id:'sofa',k:'sofa',name:'SALTSJÖBADEN 3인용 소파',w:2050,d:880,h:900,floor:1,cx:5010,cy:1150,rot:90},
  {id:'ct',k:'ctable',name:'커피 테이블',w:1000,d:500,h:400,floor:1,cx:4020,cy:1275,rot:270},
  {id:'tvs',k:'tvstand',name:'BESTÅ TV장',w:1800,d:420,h:480,floor:1,cx:2310,cy:1275,rot:270},
  {id:'tv',k:'tv',name:'75인치 TV',w:1676,d:80,h:960,floor:1,cx:2200,cy:1275,rot:270,ovl:1},
@@ -276,7 +282,7 @@ for(const f of [1,2]){const F=FLOORS[f];
  const mr=a=>{a[0]=MX-a[0]-a[2]};const ml=a=>{a[0]=MX-a[0];a[2]=MX-a[2]};
  [F.walls,F.fixed,F.stair,F.voids,F.zones||[],F.washer||[]].forEach(L=>L.forEach(mr));
  [F.wins,F.rail||[],F.dash||[]].forEach(L=>L.forEach(ml));
- F.doors.forEach(d=>{d.x=MX-d.x;d.dir=d.dir.endsWith('right')?d.dir.replace('right','left'):d.dir.replace('left','right')});
+ F.doors.forEach(d=>{d.x=MX-d.x;d.sx=-d.sx});
  if(F.entry)F.entry[0]=MX-F.entry[0]-F.entry[2];
  (F.notes||[]).forEach(n=>{n.x=MX-n.x;n.end=1});
  if(F.label)F.label.x=MX-F.label.x;
@@ -296,9 +302,9 @@ const blockers=f=>{const F=FLOORS[f];return[...F.walls.map(R),...F.fixed.map(R),
 function inDoor(r,f){
  const F=FLOORS[f];
  if((F.zones||[]).some(z=>ov(r,R(z))))return true;
- return F.doors.some(d=>{if(!d.dir.startsWith('out'))return false;const q=d.dir.endsWith('right')?1:-1;
-  const y0=Math.max(r.y,d.y);if(y0>=r.y+r.h)return false;let x0;
-  if(q>0){x0=Math.max(r.x,d.x);if(x0>=r.x+r.w)return false}else{x0=Math.min(r.x+r.w,d.x);if(x0<=r.x)return false}
+ return F.doors.some(d=>{if(!d.chk)return false;
+  const x0=d.sx>0?Math.max(r.x,d.x):Math.min(r.x+r.w,d.x),y0=d.sy>0?Math.max(r.y,d.y):Math.min(r.y+r.h,d.y);
+  if((d.sx>0?x0>=r.x+r.w:x0<=r.x)||(d.sy>0?y0>=r.y+r.h:y0<=r.y))return false;
   return Math.hypot(x0-d.x,y0-d.y)<d.r-1});
 }
 // a desktop may overhang a low TV bench by up to 100 mm; the legs are inset
@@ -336,14 +342,14 @@ function drawPlan(){
  el('line',{x1:0,y1:-300,x2:W,y2:-300,stroke:'var(--k-muted)','stroke-width':12},g);
  text('5700',W/2,-400,170,g,{class:'mono'});
  el('line',{x1:-250,y1:0,x2:-250,y2:H,stroke:'var(--k-muted)','stroke-width':12},g);
- text('9300',-330,H/2,170,g,{class:'mono',transform:`rotate(-90 -330 ${H/2})`});
+ text('9350',-330,H/2,170,g,{class:'mono',transform:`rotate(-90 -330 ${H/2})`});
  F.voids.forEach(v=>{el('rect',{x:v[0],y:v[1],width:v[2],height:v[3],fill:'url(#hatch)',stroke:'var(--k-border)','stroke-dasharray':'60 40','stroke-width':15},g);text(v[4],v[0]+v[2]/2,v[1]+v[3]/2,190,g,{'font-weight':600})});
  if(F.label)text(F.label.t,F.label.x,F.label.y,170,g,{opacity:.6});
  F.fixed.forEach(f=>{el('rect',{x:f[0],y:f[1],width:f[2],height:f[3],fill:'var(--k-neutral)',stroke:'var(--k-border)','stroke-width':15},g);
   const vert=f[3]>f[2]*1.4&&f[2]<900;text(f[4],f[0]+f[2]/2,f[1]+f[3]/2,140,g,vert?{transform:`rotate(-90 ${f[0]+f[2]/2} ${f[1]+f[3]/2})`}:{})});
  (F.washer||[]).forEach(([x,y,w,h])=>{el('rect',{x,y,width:w,height:h,rx:40,fill:'var(--k-bg)',stroke:'var(--k-muted)','stroke-width':18},g);
   el('circle',{cx:x+w/2,cy:y+h/2,r:w*.34,fill:'var(--k-subtle)',stroke:'var(--k-muted)','stroke-width':18},g);
-  text('세탁기',x+w/2,y+h+130,120,g)});
+  text('세탁기',x+w/2,y+h/2,120,g)});
  (F.zones||[]).forEach(z=>el('rect',{x:z[0],y:z[1],width:z[2],height:z[3],fill:'none',stroke:'var(--k-warn)','stroke-dasharray':'50 40','stroke-width':12},g));
  F.stair.forEach(s=>{const[x,y,w,h]=s;el('rect',{x,y,width:w,height:h,fill:'var(--k-subtle)',stroke:'var(--k-muted)','stroke-width':15},g);
   for(let i=1;i<12;i++)el('line',{x1:x,y1:y+h*i/12,x2:x+w,y2:y+h*i/12,stroke:'var(--k-border)','stroke-width':12},g);
@@ -353,11 +359,11 @@ function drawPlan(){
  (F.rail||[]).forEach(l=>el('line',{x1:l[0],y1:l[1],x2:l[2],y2:l[3],stroke:'var(--k-fg)','stroke-width':40},g));
  (F.notes||[]).forEach(n=>text(n.t,n.x,n.y,120,g,{'text-anchor':n.mid?'middle':n.end?'end':'start'}));
  F.walls.forEach(w=>el('rect',{x:w[0],y:w[1],width:w[2],height:w[3],fill:'var(--k-fg)'},g));
- F.wins.forEach(l=>{el('line',{x1:l[0],y1:l[1],x2:l[2],y2:l[3],stroke:'var(--k-bg)','stroke-width':250},g);el('line',{x1:l[0],y1:l[1],x2:l[2],y2:l[3],stroke:'var(--k-link)','stroke-width':40},g)});
- F.doors.forEach(d=>{const q=d.dir.endsWith('right')?1:-1,arc=`A${d.r} ${d.r} 0 0 ${q>0?1:0} ${d.x} ${d.y+d.r}`;
+ F.wins.forEach(l=>{el('line',{x1:l[0],y1:l[1],x2:l[2],y2:l[3],stroke:'var(--k-bg)','stroke-width':100},g);el('line',{x1:l[0],y1:l[1],x2:l[2],y2:l[3],stroke:'var(--k-link)','stroke-width':40},g)});
+ F.doors.forEach(d=>{const q=d.sx,arc=`A${d.r} ${d.r} 0 0 ${q*d.sy>0?1:0} ${d.x} ${d.y+d.sy*d.r}`;
   el('path',{d:`M${d.x} ${d.y} L${d.x+q*d.r} ${d.y} ${arc} Z`,fill:'var(--k-muted)','fill-opacity':.07},g);
   el('path',{d:`M${d.x+q*d.r} ${d.y} ${arc}`,fill:'none',stroke:'var(--k-muted)','stroke-width':12,'stroke-dasharray':'40 30',opacity:.6},g);
-  el('line',{x1:d.x,y1:d.y,x2:d.x+q*d.r*Math.sin(DOOR_OPEN),y2:d.y+d.r*Math.cos(DOOR_OPEN),stroke:'var(--k-fg)','stroke-width':40,'stroke-linecap':'round'},g)});
+  el('line',{x1:d.x,y1:d.y,x2:d.x+q*d.r*Math.sin(DOOR_OPEN),y2:d.y+d.sy*d.r*Math.cos(DOOR_OPEN),stroke:'var(--k-fg)','stroke-width':40,'stroke-linecap':'round'},g)});
  if(F.entry){const[x,,w]=F.entry;el('path',{d:`M${x} 0 L${x} -${w*0.55} M${x} 0 A${w} ${w} 0 0 1 ${x+w} 0`,fill:'none',stroke:'var(--k-muted)','stroke-width':15},g);text('현관',x+w/2,-120,130,g)}
  const fg=el('g',{},svg);
  const its=st.items.filter(i=>i.floor===st.floor);
@@ -518,7 +524,7 @@ function init3d(){
  const sun=new T.DirectionalLight(0xffffff,0.62);
  sun.position.set(-3,12,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
  Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.bias=-0.0008;
- sun.target.position.set(2.85,0,4.65);scene.add(sun,sun.target);
+ sun.target.position.set(2.85,0,4.675);scene.add(sun,sun.target);
  const stat=new T.Group(),furn=new T.Group(),labG=new T.Group();stat.scale.x=-1;stat.position.x=MX/1000;scene.add(stat,furn,labG);
  const M={};
  const mat=(c,o)=>{const k=c+JSON.stringify(o||{});return M[k]||(M[k]=new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o||{})))};
@@ -542,7 +548,7 @@ function init3d(){
   s.scale.set(1.15,.32,1);s.position.set((MX-x)/1000,y/1000,z/1000);s.renderOrder=5;(parent||labG).add(s);return s}
 
  let az=-Math.PI/4,el=0.62,zoom=1;
- const tgt=new T.Vector3(2.85,0.9,4.65);
+ const tgt=new T.Vector3(2.85,0.9,4.675);
  function camUpdate(){
   const d=new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));
   cam.position.copy(tgt).addScaledVector(d,40);cam.lookAt(tgt);
@@ -576,52 +582,52 @@ function init3d(){
   const f1=st.mode==='f1',top=f1?hl:ht;
   const fk=facingKey();lastKey=fk;
   // ground
-  box(0,0,5700,9300,-60,0,mat(0xd9c3a0));
-  box(250,5150,1900,6550,0,8,mat(0xd5dade));box(250,6650,1900,9050,0,8,mat(0xd5dade));box(855,250,1755,1300,0,8,mat(0xcfd3d6));
+  box(0,0,5700,9350,-60,0,mat(0xd9c3a0));
+  box(125,5075,2000,7350,0,8,mat(0xd5dade));box(125,7450,2000,9145,0,8,mat(0xd5dade));box(775,125,1900,1270,0,8,mat(0xcfd3d6));
   // exterior
-  wallRun('N','x',0,5700,0,250,[[855,1755,0,2100]],top,fk.includes('N'));
-  const sOps=[[1000,1900,900,2100,'g'],[2350,4600,250,hl-150,'g'],[1050,2000,lf+800,ht-300,'g'],[2450,4600,lf+300,ht-300,'g']];
-  wallRun('S','x',0,5700,9050,9300,sOps,top,fk.includes('S'));
-  wallRun('E','z',0,4775,5450,5700,[[600,4500,200,ht-200,'g']],top,fk.includes('E'));
-  wallRun('E','z',4775,9300,5350,5700,[],top,fk.includes('E'));
-  wallRun('W','z',0,9300,0,250,[],top,fk.includes('W'));
+  wallRun('N','x',0,5700,0,125,[[820,1820,0,2100]],top,fk.includes('N'));
+  const sOps=[[970,1960,900,2100,'g'],[2330,4835,250,hl-150,'g'],[970,1960,lf+800,ht-300,'g'],[2330,4835,lf+300,ht-300,'g']];
+  wallRun('S','x',0,5700,9145,9350,sOps,top,fk.includes('S'));
+  wallRun('E','z',0,9350,5450,5700,[[465,4465,200,ht-200,'g']],top,fk.includes('E'));
+  wallRun('W','z',0,9350,0,125,[],top,fk.includes('W'));
   // interior walls (1F)
-  F0[1].walls.slice(9).forEach(w=>box(w[0],w[1],w[0]+w[2],w[1]+w[3],0,hl,wallM));
+  F0[1].walls.slice(7).forEach(w=>box(w[0],w[1],w[0]+w[2],w[1]+w[3],0,hl,wallM));
   F0[1].doors.forEach(d=>{
-   const q=d.dir.endsWith('right')?1:-1,r=d.r/1000,p=new T.Group();
-   p.position.set(d.x/1000,0,d.y/1000);p.rotation.y=q*DOOR_OPEN;stat.add(p);
-   box(-20,0,20,d.r,15,2050,mat(0xcdb999),p);
-   box(-55,d.r-110,55,d.r-60,980,1010,mat(0x4a5058),p,false);
-   box(1900,d.y,2000,d.y+d.r,2100,hl,wallM);
-   const sec=new T.Mesh(new T.CircleGeometry(r,32,q>0?0:Math.PI/2,Math.PI/2),new T.MeshBasicMaterial({color:0x59636e,transparent:true,opacity:.1,side:T.DoubleSide,depthWrite:false}));
+   const q=d.sx,r=d.r/1000,p=new T.Group(),z1=d.y+d.sy*d.r;
+   p.position.set(d.x/1000,0,d.y/1000);p.rotation.y=q*d.sy*DOOR_OPEN;stat.add(p);
+   box(-20,Math.min(0,d.sy*d.r),20,Math.max(0,d.sy*d.r),15,2050,mat(0xcdb999),p);
+   box(-55,d.sy*(d.r-85)-25,55,d.sy*(d.r-85)+25,980,1010,mat(0x4a5058),p,false);
+   box(2000,Math.min(d.y,z1),2100,Math.max(d.y,z1),2100,hl,wallM);
+   const sec=new T.Mesh(new T.CircleGeometry(r,32,q>0?(d.sy>0?0:-Math.PI/2):(d.sy>0?Math.PI/2:Math.PI),Math.PI/2),new T.MeshBasicMaterial({color:0x59636e,transparent:true,opacity:.1,side:T.DoubleSide,depthWrite:false}));
    sec.rotation.x=Math.PI/2;sec.position.set(d.x/1000,.014,d.y/1000);stat.add(sec);
-   const pts=[];for(let i=0;i<=32;i++){const a=i/32*Math.PI/2;pts.push(new T.Vector3((d.x+q*d.r*Math.sin(a))/1000,.016,(d.y+d.r*Math.cos(a))/1000))}
+   const pts=[];for(let i=0;i<=32;i++){const a=i/32*Math.PI/2;pts.push(new T.Vector3((d.x+q*d.r*Math.sin(a))/1000,.016,(d.y+d.sy*d.r*Math.cos(a))/1000))}
    stat.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x59636e,transparent:true,opacity:.35})));
   });
   // fixed 1F
   const wood=mat(0xefebe4),oak=mat(0xc49a6c),dark=mat(0x4a5058),white=mat(0xfafafa);
-  box(250,250,850,2380,0,2100,wood);
-  box(250,2380,850,4860,0,860,wood);box(850,4260,1980,4860,0,860,wood);
-  box(250,2380,850,4860,860,900,dark);box(850,4260,1980,4860,860,900,dark);
-  box(1530,3290,1980,4260,0,980,wood);box(1500,3260,2010,4260,980,1020,oak);
-  box(400,4350,800,4750,900,915,mat(0x22262b));box(420,3450,780,3850,880,905,mat(0xaab2ba));
-  box(1500,350,1850,1200,0,8,mat(0xcfd3d6));
-  box(380,5220,760,5650,0,420,white);box(330,6000,700,6450,0,860,white);
+  box(125,125,775,1270,0,2100,wood);
+  box(125,2345,725,2955,0,1800,mat(0xaab2ba));
+  box(125,2955,725,4150,0,860,wood);box(725,4100,2100,4775,0,860,wood);
+  box(125,2955,725,4150,860,900,dark);box(725,4100,2100,4775,860,900,dark);
+  box(125,4150,725,4775,900,hl,wallM);
+  box(1530,3150,2100,4100,0,980,wood);box(1500,3120,2130,4100,980,1020,oak);
+  box(1100,4200,1400,4650,900,915,mat(0x22262b));box(250,3400,670,3900,880,905,mat(0xaab2ba));
+  box(330,5150,1075,5600,0,420,white);box(330,5800,850,6250,0,860,white);box(125,6450,775,7350,0,hl,wallM);
   F0[1].washer.forEach(([x,y,w,h])=>{box(x,y,x+w,y+h,0,850,white);box(x+w,y+20,x+w+8,y+h-20,740,830,dark,false);
    const dr=new T.Mesh(new T.CylinderGeometry(.21,.21,.03,40),mat(0x3b4a5a,{roughness:.3}));dr.rotation.z=Math.PI/2;dr.position.set((x+w+12)/1000,.42,(y+h/2)/1000);stat.add(dr)});
   // single straight stair along the wall, up from the living side toward the loft
   const rise=lf/12,run=1560/12,stM=mat(0xb98f62);
-  for(let i=0;i<12;i++)box(4615,5250+i*run,5350,5250+(i+1)*run,0,Math.min(top,(i+1)*rise),stM);
-  if(f1){label('주방',550,1300,3600);label('화장실',1050,1300,5850);label('다용도실',1050,1300,7850);label('현관',1300,600,800)}
+  for(let i=0;i<12;i++)box(4715,5345+i*run,5450,5345+(i+1)*run,0,Math.min(top,(i+1)*rise),stM);
+  if(f1){label('주방',800,1300,3300);label('화장실',1050,1300,6000);label('다용도실',1050,1300,8300);label('현관',1350,600,700)}
   if(!f1){
-   box(0,4880,4615,9300,hl,lf,slabM);box(4615,4880,5700,5250,hl,lf,slabM);box(4615,6810,5700,9300,hl,lf,slabM);box(250,250,1850,4880,hl,lf,slabM);
-   F0[2].walls.slice(8).forEach(w=>box(w[0],w[1],w[0]+w[2],w[1]+w[3],lf,ht,wallM));
-   box(250,250,1800,4700,lf,ht,mat(0xe2e2df));
-   box(250,4900,1550,7050,lf,lf+2000,wood);box(250,7050,1000,9050,lf,ht,mat(0xe2e2df));
-   [[2000,4870,4615,4890],[4605,4880,4625,6810]].forEach(r=>box(r[0],r[1],r[2],r[3],lf,lf+1000,glassM,null,false));
-   [[2000,4860,4615,4900,lf+1000,lf+1040],[4595,4880,4635,6810,lf+1000,lf+1040]].forEach(r=>box(r[0],r[1],r[2],r[3],r[4],r[5],dark));
+   box(0,4880,4715,9350,hl,lf,slabM);box(4715,4880,5700,5345,hl,lf,slabM);box(4715,6905,5700,9350,hl,lf,slabM);box(125,125,1850,4880,hl,lf,slabM);
+   F0[2].walls.slice(6).forEach(w=>box(w[0],w[1],w[0]+w[2],w[1]+w[3],lf,ht,wallM));
+   box(125,125,1800,4700,lf,ht,mat(0xe2e2df));
+   box(125,4900,1550,7050,lf,lf+2000,wood);box(125,7050,1000,9145,lf,ht,mat(0xe2e2df));
+   [[2000,4870,4715,4890],[4705,4880,4725,6905]].forEach(r=>box(r[0],r[1],r[2],r[3],lf,lf+1000,glassM,null,false));
+   [[2000,4860,4715,4900,lf+1000,lf+1040],[4695,4880,4735,6905,lf+1000,lf+1040]].forEach(r=>box(r[0],r[1],r[2],r[3],r[4],r[5],dark));
    label('복층',2700,lf+700,6200);
-  }else label('계단',4980,1900,5600);
+  }else label('계단',5080,1900,5700);
   furnBuild();
  }
 
@@ -632,10 +638,11 @@ function init3d(){
   const b=(x0,z0,x1,z1,y0,y1,m,sh=true)=>{const o=box(x0-Wm/2,z0-Dm/2,x1-Wm/2,z1-Dm/2,y0,y1,m,g,sh);if(o){o.userData.id=it.id;pick.push(o)}return o};
   const white=mat(0xf4f2ee),off=mat(0xfbfaf7),oak=mat(0xc49a6c),dark=mat(0x3b4047),grey=mat(0x9aa3ad);
   if(k==='bed'){
-   b(0,0,Wm,Dm,80,330,white);b(0,0,Wm,60,0,1000,white);
-   b(80,80,Wm-80,Dm-80,330,560,off);
-   b(70,Dm*0.36,Wm-70,Dm-60,560,620,mat(0xb7c4d2));
-   b(140,130,Wm/2-40,480,560,690,off);b(Wm/2+40,130,Wm-140,480,560,690,off);
+   b(0,0,Wm,Dm,250,390,oak);b(0,0,Wm,60,0,Hm,oak);
+   [[0,Dm-60],[Wm-60,Dm-60]].forEach(([x,z])=>b(x,z,x+60,z+60,0,250,oak));
+   b(40,60,Wm-40,Dm-40,390,590,off);
+   b(30,Dm*0.36,Wm-30,Dm-30,590,640,mat(0xb7c4d2));
+   b(100,130,Wm/2-40,480,590,700,off);b(Wm/2+40,130,Wm-100,480,590,700,off);
   }else if(k==='kallax'){
    b(0,0,Wm,Dm,0,Hm,white);
    const cols=Math.max(1,Math.round(Wm/367)),rows=Math.max(1,Math.round(Hm/367));
@@ -655,7 +662,7 @@ function init3d(){
    else{b(Wm*0.3,100,Wm*0.3+560,140,th+90,th+420,mat(0x1f2328));b(Wm*0.3+250,110,Wm*0.3+310,170,th,th+110,grey)}
   }else if(k==='dresser'){
    b(0,0,Wm,Dm-15,40,Hm,white);b(30,0,Wm-30,Dm-30,0,40,dark);
-   const cols=Wm>=900?2:1,rows=Math.max(3,Math.round((Hm-60)/220)),cw=(Wm-30)/cols,rh=(Hm-70)/rows;
+   const cols=Wm>=900?2:1,rows=Math.max(Hm<700?2:3,Math.round((Hm-60)/220)),cw=(Wm-30)/cols,rh=(Hm-70)/rows;
    for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){const x0=15+c*cw+6,x1=15+(c+1)*cw-6,y0=55+r*rh+6,y1=55+(r+1)*rh-6;
     b(x0,Dm-15,x1,Dm,y0,y1,off,false);b((x0+x1)/2-60,Dm,(x0+x1)/2+60,Dm+12,y1-50,y1-35,dark,false)}
   }else if(k==='sofa'){
